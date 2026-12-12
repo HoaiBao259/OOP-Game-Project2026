@@ -73,18 +73,11 @@ src/
 ├── utils/         # Input, camera, collision, and gameplay managers
 └── res/           # Maps, sprites, and audio resources
 
-> 3. Other:
+> Other:
   * Show the github project page: [https://github.com/HoaiBao259/OOP-Game-Project2026]
   * Discuss challenges in the project: 
     1.Time management
     2.Fix conflicts and bugs
     3.Make the graphic more eye-catching
-(Framework, Multi-threading)
-  * Presentation:
-    link
-  * UML Diagram:
-    ![Into the Void UML Diagram](OOP_GAME_2026_UML.png)
 
-
-  * **Reference:**
 
