@@ -1,13 +1,13 @@
-# Into the Void
+<img width="468" height="19" alt="image" src="https://github.com/user-attachments/assets/d91f0c16-d740-4725-853e-48403e24a048" /># Into the Void
 
 ### HCMIU — Semester 1, 2026–2027
 
 **Members:**
-**Hoang Ngoc Quynh Anh - ITCSIU22256 |**
+**Do Phan Minh Tri - ITITMQ25003 |**
 **Le Hoai Bao - ITCSIU22259 |**
-**Tran Thanh Binh - ITCSIU22255 |**
-**Truong Hong Quan - ITCSIU22275 |**
-**Nguyen Minh Thuan - ITCSIU22269 |**
+**Dang Nguyen Nhat Vy - ITITDK22102 |**
+**Ly Khai Minh - ITITWE22173 |**
+**Long Gia Ky - ITITWE25008 |**
 
 **Into the Void** is a Java 2D side-scrolling, lane-based action game developed for the Object-Oriented Programming course at the International University, Vietnam National University Ho Chi Minh City.
 
