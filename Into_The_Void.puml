@@ -1,0 +1,508 @@
+@startuml
+!pragma layout smetana
+top to bottom direction
+
+class skills.EnemyProjectile {
++ int x
++ int tx
++ int speed
++ int damage
++ boolean active
+- GamePanel gp
+- double dx
++ void update()
++ void draw(java.awt.Graphics)
+}
+
+
+class inGameEntity.enemies.MiasmaMage {
++ ArrayList<EnemyProjectile> projectiles
+- int shootCooldown
+- void loadSprites()
++ void update()
++ void draw(Graphics)
++ void drawProjectiles(Graphics)
+}
+
+
+class entity.Card {
++ String name
++ String description
++ int bonus
+}
+
+class entity.Entity {
++ GamePanel gp
++ int worldX
+- int width
+- int direction
+- String name
+- int speed
+- int attackPower
+- int hp
+- int maxHp
+- double scale
++ BufferedImage up1
++ int spriteCounter
++ int spriteNum
+- Rectangle collisionBox
+- boolean[] collisionOn
+- int[] collisionTile
+- int colGap
+- int rowGap
+- int expValue
+- boolean isAlive
++ void setRandomPosition()
++ void revive()
++ void growth()
++ void update()
++ void draw(java.awt.Graphics)
++ void drawHealthBar(java.awt.Graphics,int,int,int,int)
++ void knockBack(int,int,int)
++ boolean isInFrame()
++ int getScreenX()
++ int getScreenY()
++ int getSpeed()
++ void setSpeed(int)
++ int getDirection()
++ void setDirection(int)
++ int getColGap()
++ void setColGap(int)
++ int getRowGap()
++ void setRowGap(int)
++ boolean isAlive()
++ void setAlive(boolean)
++ Rectangle getCollisionBox()
++ boolean[] getCollisionOn()
++ void setCollisionOn(int,boolean)
++ int[] getCollisionTile()
++ void setCollisionTile(int,int)
++ int getAttackPower()
++ void setAttackPower(int)
++ int getHp()
++ void setHp(int)
++ void damageHp(int)
++ int getMaxHp()
++ void setMaxHp(int)
++ int getWidth()
++ void setWidth(int)
++ int getHeight()
++ void setHeight(int)
++ String getName()
++ void setName(String)
++ int getExpValue()
++ void setExpValue(int)
++ void takeDamage(int)
+}
+
+
+class utils.MouseManager {
+- {static} MouseManager instance
++ int mouseX
++ boolean clicked
++ {static} MouseManager getInstance()
++ void mousePressed(MouseEvent)
++ void mouseReleased(MouseEvent)
+}
+
+
+class skills.HomingOrb {
+- GamePanel gp
++ int x
++ int speed
++ int damage
++ boolean active
++ void update(GamePanel)
++ void draw(java.awt.Graphics)
+}
+
+
+class skills.Projectile {
+- GamePanel gp
+- Entity caster
+- ScreenManagement screenM
+- int damage
+- int speed
+- boolean expired
+- int range
+- int[] cor
+- int startX
+- int startY
+- Sound hitSound
++ int getTravelledDistance()
++ void update()
++ void checkIfExpired()
++ void checkIfHitEntity()
++ void checkIfWalled()
++ void draw(Graphics)
++ void setCaster(Entity)
++ int getDamage()
++ void setDamage(int)
++ int getSpeed()
++ void setSpeed(int)
++ boolean isExpired()
++ void setExpired(boolean)
++ int getRange()
++ void setRange(int)
++ int[] getCor()
++ void setCor(int[])
+}
+
+
+class entity.Crep {
+- GamePanel gp
+- boolean inAction
+- CrepsAttack attack
++ void loadSprites()
++ void manageAction()
++ void update()
++ void draw(Graphics)
+}
+
+
+class entity.Player {
+- GamePanel gp
+- {static} Player instance
+- Sound shootSound
+- int ticks
+- int stuntDurations
+- Rectangle hitBox
++ AutoAttack autoAttackSkill
+- float expScale
+- int exp
+- int level
+- int expToNextLevel
+- int hpRegenCooldown
+- int hpRegen
++ {static} Player getInstance(GamePanel)
++ {static} Player getInstance()
+- void handleMovementInput(KeyHandler)
++ void checkCollisionWithEnemies()
++ void takeDamage(Entity)
++ void knockBack(int,int,int)
++ void autoAttack()
++ void ticksController()
++ void updateHitBox()
++ void getPlayerSprite()
++ void update(KeyHandler)
++ void regenHP()
++ void healHp(int)
++ void drawHealthBar(Graphics2D)
++ void drawExpBar(Graphics2D)
++ void draw(Graphics2D)
++ int getStuntDurations()
++ void setStuntDurations(int)
++ Rectangle getHitBox()
++ int getExp()
++ int getExpToNextLevel()
++ void gainExp(int)
++ boolean checkExpForLevelUp()
++ void increaseExpScale(float)
++ int getLevel()
++ void levelUp()
++ void attackPowerUp(int)
++ void maxHpUp(int)
++ void speedUp(int)
++ void attackSpeedUp(int)
++ void decreaseHpRegenCooldown(int)
+}
+
+
+class utils.TileMangement {
+- {static} TileMangement instance
+- GamePanel gp
+# Tile[] tile
+# int[][] mapTileNum
+- BufferedImage[] floorVariants
++ {static} TileMangement getInstance(GamePanel)
+- void loadTile()
+- void loadMap(String)
+- void buildFloorVariants()
++ void draw(Graphics2D)
++ int getMapTileNum(int,int)
++ Tile getTile(int)
+}
+
+
+class utils.ProjectileManager {
+- {static} ProjectileManager instance
++ ArrayList<Projectile> projectiles
++ {static} ProjectileManager getInstance()
++ void addProjectile(Projectile)
++ void updateProjectiles()
++ void drawProjectiles(Graphics)
++ ArrayList<Projectile> getProjectiles()
+}
+
+
+class utils.CooldownManager {
+- {static} CooldownManager instance
+- Map<Skill,Double> cooldowns
++ {static} CooldownManager getInstance()
++ boolean available(Skill)
++ void start(Skill)
+- double currentTime()
+}
+
+
+class inGameEntity.Tile {
+- int tileNum
+- BufferedImage tileImage
+- boolean collision
+- BufferedImage tileImage(int)
++ void draw(Graphics2D,int,int)
++ int getTileNum()
++ void setTileNum(int)
++ BufferedImage getTileImage()
++ void setTileImage(BufferedImage)
++ boolean isCollision()
++ void setCollision(boolean)
++ void getTileImage(BufferedImage)
+}
+
+
+class main.Main {
++ {static} void main(String[])
+}
+
+class main.CardChoosingState {
+- GamePanel gp
+- {static} CardChoosingState instance
+- boolean cardsGenerated
+- CardManager cardManager
++ {static} CardChoosingState getInstance(GamePanel)
++ void update()
++ void draw(Graphics2D)
+}
+
+
+class inGameEntity.enemies.ElderLich {
+- ArrayList<HomingOrb> orbs
+- int cooldown
+- int castCounter
+- boolean casting
+- {static} int CAST_TIME
+- {static} int ORB_COOLDOWN
+- void loadSprites()
++ void update()
++ void draw(java.awt.Graphics)
+}
+
+
+class main.GameMenu {
+}
+class utils.KeyHandler {
+- {static} KeyHandler instance
++ boolean upPressed
++ {static} KeyHandler getInstance()
++ void keyTyped(KeyEvent)
++ void keyPressed(KeyEvent)
++ void keyReleased(KeyEvent)
+}
+
+
+class utils.EnemiesManager {
+~ GamePanel gp
+- {static} EnemiesManager instance
+- Random random
+- int spawnCountdown
+- int spawnInterval
+- int maxActiveEnemies
+- {static} int MAX_SPAWN_DISTANCE
+- ArrayList<Entity> enemies
++ {static} EnemiesManager getInstance(GamePanel)
++ void enemiesGrowth()
++ void proccessEnemiesOutOfBound()
++ void updateEnemies()
+- void spawnEnemy()
++ void drawEnemies(Graphics2D)
++ ArrayList<Entity> getEnemies()
+}
+
+
+class inGameEntity.enemies.Warbeast {
+- void loadSprites()
++ void update()
++ void draw(java.awt.Graphics)
+}
+
+class utils.Sound {
+- Random random
+- Clip clip
++ void loadSound(String)
++ void playWithRandomPitch()
++ void playLoop()
++ void playOnce()
++ void stop()
++ void close()
+}
+
+
+class main.Constant {
++ {static} int FPS
++ {static} int originalTileSize
++ {static} int tileSize
++ {static} int maxScreenCol
++ {static} int maxScreenRow
++ {static} int screenWidth
++ {static} int screenHeight
++ {static} int maxWorldCol
++ {static} int maxWorldRow
++ {static} int playableLaneRows
++ {static} int laneTopWallRow
++ {static} int laneBottomWallRow
++ {static} int interactDistance
++ {static} int cardWidth
++ {static} int cardHeight
++ {static} int cardGap
+}
+
+class utils.CollisionChecker {
+- GamePanel gp
+- {static} CollisionChecker instance
++ {static} CollisionChecker getInstance(GamePanel)
++ void checkTile(Entity)
+}
+
+
+class utils.CardManager {
+- {static} CardManager instance
+- Card[] cards
++ {static} CardManager getInstance()
++ void generateCards()
++ void drawCards(Graphics2D)
++ boolean checkCardClick(int,int)
++ void applyCardEffect(Card)
+}
+
+
+class utils.CoordinateManager {
+- {static} CoordinateManager instance
+~ Point mousePos
++ {static} CoordinateManager getInstance()
++ Point getMousePosition()
++ Point getMousePanelPosition(GamePanel)
++ Point getMouseWorldPosition(GamePanel)
+}
+
+
+class skills.AutoAttack {
++ void activate(Entity,Point)
++ void decreaseCooldown(double)
+}
+
+abstract class skills.Skill {
++ GamePanel gp
++ String name
++ double cooldown
++ double manaCost
+~ {abstract}void activate(Entity,Point)
+}
+
+
+class inGameEntity.enemies.BossManticore {
++ ArrayList<HomingOrb> shots
+- int shootCooldown
+- void loadSprites()
++ void update()
++ void draw(java.awt.Graphics)
++ void drawProjectiles(java.awt.Graphics)
+}
+
+
+class skills.CrepsAttack {
+- GamePanel gp
+- Crep caster
+- int damage
+- int worldX
+- int screenX
+- boolean expired
+- int aAduration
+- int maxAduration
+- int cooldown
+- int direction
+- Rectangle attackArea
++ void setAttackDirection()
++ void updatePosition(int)
++ void updateScreenPosition(int)
++ void decreaseCooldown()
++ void execute()
++ void checkAttack()
++ void update()
++ void draw(java.awt.Graphics)
++ Crep getCaster()
++ void setCaster(Crep)
++ int getDamage()
++ void setDamage(int)
++ int getWorldX()
++ void setWorldX(int)
++ int getWorldY()
++ void setWorldY(int)
++ int getScreenX()
++ void setScreenX(int)
++ int getScreenY()
++ void setScreenY(int)
++ boolean isExpired()
++ void setExpired(boolean)
++ int getaAduration()
++ void setaAduration(int)
++ int getMaxAduration()
++ int getCooldown()
+}
+
+
+class utils.ScreenManagement {
+- {static} ScreenManagement instance
+- GamePanel gp
+- float lerp
+- float screenX
++ {static} ScreenManagement getInstance(GamePanel)
++ void update()
++ int getScreenX()
++ int getScreenY()
+}
+
+
+class main.GamePanel {
+- Thread gameThread
++ MouseManager mouseManager
++ KeyHandler keyHandler
++ CoordinateManager mouseTrack
++ ScreenManagement screenManagement
++ TileMangement tileM
++ Player player
++ CollisionChecker collisionChecker
++ EnemiesManager enemiesManager
++ ProjectileManager projectileManager
++ CooldownManager cooldownManager
++ CardChoosingState cardChoosingState
+- Sound backgroundMusic
++ GameState gameState
++ void start()
++ void run()
++ void update()
+# void paintComponent(Graphics)
+}
+
+
+enum main.GameState {
++  PLAYING
++  PAUSED
++  CARD_CHOOSING
+}
+
+
+
+entity.Entity <|-- inGameEntity.enemies.MiasmaMage
+java.awt.event.MouseAdapter <|-- utils.MouseManager
+entity.Entity <|-- entity.Crep
+entity.Entity <|-- entity.Player
+entity.Entity <|-- inGameEntity.enemies.ElderLich
+main.JFrame <|-- main.GameMenu
+java.awt.event.KeyListener <|.. utils.KeyHandler
+entity.Entity <|-- inGameEntity.enemies.Warbeast
+skills.Skill <|-- skills.AutoAttack
+entity.Entity <|-- inGameEntity.enemies.BossManticore
+main.Runnable <|.. main.GamePanel
+javax.swing.JPanel <|-- main.GamePanel
+@enduml

@@ -1,0 +1,64 @@
+@startuml
+!pragma layout smetana
+top to bottom direction
+title Level-up and Card Selection
+
+class main.GamePanel {
+  + gameState : GameState
+}
+
+enum "main.GamePanel.GameState" as GameState {
+  PLAYING
+  PAUSED
+  CARD_CHOOSING
+}
+
+class main.CardChoosingState {
+  - gp : GamePanel
+  - {static} instance : CardChoosingState
+  - cardsGenerated : boolean
+  - cardManager : CardManager
+  + getInstance(GamePanel) : CardChoosingState
+  + update()
+  + draw(Graphics2D)
+}
+
+class utils.CardManager {
+  - {static} instance : CardManager
+  - cards : Card[]
+  + generateCards()
+  + drawCards(Graphics2D)
+  + checkCardClick(int, int) : boolean
+  + applyCardEffect(Card)
+}
+
+class entity.Card {
+  + name : String
+  + description : String
+  + bonus : int
+}
+
+class entity.Player {
+  + gainExp(int)
+  + levelUp()
+  + attackPowerUp(int)
+  + maxHpUp(int)
+  + speedUp(int)
+  + attackSpeedUp(int)
+}
+
+class utils.MouseManager {
+  + mouseX : int
+  + mouseY : int
+  + clicked : boolean
+}
+
+main.GamePanel --> main.CardChoosingState
+main.GamePanel --> GameState
+main.CardChoosingState --> main.GamePanel : changes state
+main.CardChoosingState --> utils.CardManager
+main.CardChoosingState ..> utils.MouseManager : reads clicks
+utils.CardManager "1" o-- "0..*" entity.Card
+utils.CardManager ..> entity.Player : applies selected effect
+
+@enduml

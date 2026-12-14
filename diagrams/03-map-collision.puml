@@ -1,0 +1,51 @@
+@startuml
+!pragma layout smetana
+top to bottom direction
+title Map, Tiles, and Collision
+
+class main.GamePanel
+class main.Constant
+class entity.Entity
+
+class utils.TileMangement {
+  - {static} instance : TileMangement
+  - gp : GamePanel
+  # tile : Tile[]
+  # mapTileNum : int[][]
+  - floorVariants : BufferedImage[]
+  + getInstance(GamePanel) : TileMangement
+  - loadTile()
+  - loadMap(String)
+  - buildFloorVariants()
+  + draw(Graphics2D)
+  + getMapTileNum(int, int) : int
+  + getTile(int) : Tile
+}
+
+class inGameEntity.Tile {
+  - tileNum : int
+  - tileImage : BufferedImage
+  - collision : boolean
+  + Tile(int)
+  + getTileImage() : BufferedImage
+  + isCollision() : boolean
+}
+
+class utils.CollisionChecker {
+  - gp : GamePanel
+  - {static} instance : CollisionChecker
+  + getInstance(GamePanel) : CollisionChecker
+  + checkTile(Entity)
+}
+
+utils.TileMangement "1" *-- "4" inGameEntity.Tile : tile definitions
+utils.TileMangement ..> main.Constant : map dimensions
+utils.TileMangement --> main.GamePanel : camera offset
+utils.CollisionChecker --> main.GamePanel
+utils.CollisionChecker ..> entity.Entity : checks
+utils.CollisionChecker ..> utils.TileMangement : reads map/tile collision
+inGameEntity.Tile ..> main.Constant : tile size
+main.GamePanel --> utils.TileMangement
+main.GamePanel --> utils.CollisionChecker
+
+@enduml

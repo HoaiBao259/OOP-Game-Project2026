@@ -1,0 +1,56 @@
+@startuml
+!pragma layout smetana
+top to bottom direction
+title Monsters and Enemy Spawning
+
+class main.GamePanel
+class entity.Entity {
+  + worldX : int
+  + worldY : int
+  + update()
+  + draw(Graphics)
+  + growth()
+  + isAlive() : boolean
+}
+
+class utils.EnemiesManager {
+  - {static} instance : EnemiesManager
+  - spawnCountdown : int
+  - spawnInterval : int
+  - maxActiveEnemies : int
+  - MAX_SPAWN_DISTANCE : int
+  - enemies : ArrayList<Entity>
+  + getInstance(GamePanel) : EnemiesManager
+  + enemiesGrowth()
+  + updateEnemies()
+  - spawnEnemy()
+  + drawEnemies(Graphics2D)
+  + getEnemies() : ArrayList<Entity>
+}
+
+class entity.Crep
+class inGameEntity.enemies.MiasmaMage
+class inGameEntity.enemies.ElderLich
+class inGameEntity.enemies.Warbeast
+class inGameEntity.enemies.BossManticore
+class skills.EnemyProjectile
+class skills.HomingOrb
+
+entity.Entity <|-- entity.Crep
+entity.Entity <|-- inGameEntity.enemies.MiasmaMage
+entity.Entity <|-- inGameEntity.enemies.ElderLich
+entity.Entity <|-- inGameEntity.enemies.Warbeast
+entity.Entity <|-- inGameEntity.enemies.BossManticore
+
+utils.EnemiesManager "1" o-- "0..*" entity.Entity : active enemies
+utils.EnemiesManager ..> entity.Crep : creates
+utils.EnemiesManager ..> inGameEntity.enemies.MiasmaMage : creates
+utils.EnemiesManager ..> inGameEntity.enemies.ElderLich : creates
+utils.EnemiesManager ..> inGameEntity.enemies.Warbeast : creates
+utils.EnemiesManager ..> inGameEntity.enemies.BossManticore : creates
+utils.EnemiesManager --> main.GamePanel
+inGameEntity.enemies.MiasmaMage "1" *-- "0..*" skills.EnemyProjectile
+inGameEntity.enemies.ElderLich "1" *-- "0..*" skills.HomingOrb
+inGameEntity.enemies.BossManticore "1" *-- "0..*" skills.HomingOrb
+
+@enduml

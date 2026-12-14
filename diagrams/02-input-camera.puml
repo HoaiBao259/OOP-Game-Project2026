@@ -1,0 +1,62 @@
+@startuml
+!pragma layout smetana
+top to bottom direction
+title Input and Camera
+
+class main.GamePanel
+
+class utils.KeyHandler {
+  - {static} instance : KeyHandler
+  + upPressed : boolean
+  + downPressed : boolean
+  + leftPressed : boolean
+  + rightPressed : boolean
+  + getInstance() : KeyHandler
+  + keyPressed(KeyEvent)
+  + keyReleased(KeyEvent)
+}
+
+class utils.MouseManager {
+  - {static} instance : MouseManager
+  + mouseX : int
+  + mouseY : int
+  + clicked : boolean
+  + getInstance() : MouseManager
+  + mousePressed(MouseEvent)
+  + mouseReleased(MouseEvent)
+}
+
+class utils.CoordinateManager {
+  - {static} instance : CoordinateManager
+  ~ mousePos : Point
+  + getInstance() : CoordinateManager
+  + getMousePosition() : Point
+  + getMousePanelPosition(GamePanel) : Point
+  + getMouseWorldPosition(GamePanel) : Point
+}
+
+class utils.ScreenManagement {
+  - {static} instance : ScreenManagement
+  - gp : GamePanel
+  - lerp : float
+  - screenX : float
+  - screenY : float
+  + getInstance(GamePanel) : ScreenManagement
+  + update()
+  + getScreenX() : int
+  + getScreenY() : int
+}
+
+interface java.awt.event.KeyListener
+class java.awt.event.MouseAdapter
+
+java.awt.event.KeyListener <|.. utils.KeyHandler
+java.awt.event.MouseAdapter <|-- utils.MouseManager
+main.GamePanel --> utils.KeyHandler
+main.GamePanel --> utils.MouseManager
+main.GamePanel --> utils.CoordinateManager
+main.GamePanel --> utils.ScreenManagement
+utils.CoordinateManager ..> main.GamePanel : reads panel position
+utils.ScreenManagement --> main.GamePanel : follows player/camera
+
+@enduml

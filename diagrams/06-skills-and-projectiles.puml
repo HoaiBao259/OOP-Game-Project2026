@@ -1,0 +1,99 @@
+@startuml
+!pragma layout smetana
+top to bottom direction
+title Skills, Attacks, and Projectiles
+
+class main.GamePanel
+class entity.Entity
+class entity.Crep
+class entity.Player
+class utils.ScreenManagement
+class utils.Sound
+class utils.EnemiesManager
+
+abstract class skills.Skill {
+  + gp : GamePanel
+  + name : String
+  + cooldown : double
+  + manaCost : double
+  ~ activate(Entity, Point)
+}
+
+class skills.AutoAttack {
+  + activate(Entity, Point)
+  + decreaseCooldown(double)
+}
+
+class skills.CrepsAttack {
+  - caster : Crep
+  - damage : int
+  - cooldown : int
+  - expired : boolean
+  + execute()
+  + update()
+  + draw(Graphics)
+}
+
+class skills.Projectile {
+  - gp : GamePanel
+  - caster : Entity
+  - damage : int
+  - speed : int
+  - range : int
+  - expired : boolean
+  - hitSound : Sound
+  + update()
+  + checkIfHitEntity()
+  + checkIfWalled()
+  + draw(Graphics)
+}
+
+class skills.EnemyProjectile {
+  + x : int
+  + y : int
+  + damage : int
+  + active : boolean
+  + update()
+  + draw(Graphics)
+}
+
+class skills.HomingOrb {
+  + x : int
+  + y : int
+  + damage : int
+  + active : boolean
+  + update(GamePanel)
+  + draw(Graphics)
+}
+
+class utils.ProjectileManager {
+  - {static} instance : ProjectileManager
+  + projectiles : ArrayList<Projectile>
+  + addProjectile(Projectile)
+  + updateProjectiles()
+  + drawProjectiles(Graphics)
+}
+
+class utils.CooldownManager {
+  - {static} instance : CooldownManager
+  - cooldowns : Map<Skill, Double>
+  + available(Skill) : boolean
+  + start(Skill)
+}
+
+skills.Skill <|-- skills.AutoAttack
+entity.Player *-- skills.AutoAttack
+entity.Crep *-- skills.CrepsAttack
+skills.AutoAttack ..> skills.Projectile : creates
+skills.AutoAttack --> utils.ProjectileManager
+utils.ProjectileManager "1" o-- "0..*" skills.Projectile
+utils.CooldownManager ..> skills.Skill : tracks cooldowns
+skills.Projectile --> entity.Entity : caster/target
+skills.Projectile --> utils.ScreenManagement
+skills.Projectile --> utils.Sound
+skills.Projectile --> utils.EnemiesManager : collision targets
+inGameEntity.enemies.MiasmaMage *-- skills.EnemyProjectile
+inGameEntity.enemies.ElderLich *-- skills.HomingOrb
+inGameEntity.enemies.BossManticore *-- skills.HomingOrb
+
+@enduml

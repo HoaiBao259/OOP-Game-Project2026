@@ -1,0 +1,67 @@
+@startuml
+!pragma layout smetana
+top to bottom direction
+title Entity and Player
+
+class main.GamePanel
+class utils.KeyHandler
+class utils.EnemiesManager
+class utils.Sound
+class skills.AutoAttack
+class skills.CrepsAttack
+
+class entity.Entity {
+  + gp : GamePanel
+  + worldX : int
+  + worldY : int
+  - width : int
+  - height : int
+  - speed : int
+  - attackPower : int
+  - hp : int
+  - maxHp : int
+  - collisionBox : Rectangle
+  - isAlive : boolean
+  + update()
+  + draw(Graphics)
+  + takeDamage(int)
+  + getHp() : int
+  + getSpeed() : int
+  + isAlive() : boolean
+}
+
+class entity.Player {
+  - {static} instance : Player
+  - exp : int
+  - level : int
+  - expToNextLevel : int
+  + autoAttackSkill : AutoAttack
+  + getInstance(GamePanel) : Player
+  + update(KeyHandler)
+  + checkCollisionWithEnemies()
+  + gainExp(int)
+  + levelUp()
+  + draw(Graphics2D)
+  + attackPowerUp(int)
+  + speedUp(int)
+}
+
+class entity.Crep {
+  - inAction : boolean
+  - attack : CrepsAttack
+  + update()
+  + manageAction()
+  + draw(Graphics)
+}
+
+entity.Entity <|-- entity.Player
+entity.Entity <|-- entity.Crep
+entity.Player --> main.GamePanel
+entity.Player ..> utils.KeyHandler : reads input
+entity.Player ..> utils.EnemiesManager : checks enemies
+entity.Player *-- skills.AutoAttack
+entity.Player --> utils.Sound : shooting sound
+entity.Crep *-- skills.CrepsAttack
+entity.Entity --> main.GamePanel
+
+@enduml

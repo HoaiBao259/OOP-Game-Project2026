@@ -1,0 +1,25 @@
+@startuml
+!pragma layout smetana
+top to bottom direction
+title Audio Support
+
+class utils.Sound {
+  - random : Random
+  - clip : Clip
+  + loadSound(String)
+  + playWithRandomPitch()
+  + playLoop()
+  + playOnce()
+  + stop()
+  + close()
+}
+
+class main.GamePanel
+class entity.Player
+class skills.Projectile
+
+main.GamePanel --> utils.Sound : background music
+entity.Player --> utils.Sound : shooting effect
+skills.Projectile --> utils.Sound : hit effect
+
+@enduml

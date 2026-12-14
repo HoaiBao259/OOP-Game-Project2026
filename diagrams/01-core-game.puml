@@ -1,0 +1,48 @@
+@startuml
+!pragma layout smetana
+top to bottom direction
+title Core Game and Application
+
+class main.Main {
+  + main(String[])
+}
+
+class main.GamePanel {
+  - Thread gameThread
+  + GameState gameState
+  + start()
+  + run()
+  + update()
+  # paintComponent(Graphics)
+}
+
+enum "main.GamePanel.GameState" as GameState {
+  PLAYING
+  PAUSED
+  CARD_CHOOSING
+}
+
+class main.Constant {
+  {static} FPS : int
+  {static} tileSize : int
+  {static} screenWidth : int
+  {static} screenHeight : int
+  {static} maxWorldCol : int
+  {static} maxWorldRow : int
+  {static} playableLaneRows : int
+}
+
+class main.GameMenu
+class javax.swing.JFrame
+class javax.swing.JPanel
+interface java.lang.Runnable
+
+main.Main ..> main.GamePanel : creates
+main.Main ..> javax.swing.JFrame : creates
+main.GameMenu --|> javax.swing.JFrame
+main.GamePanel --|> javax.swing.JPanel
+main.GamePanel ..|> java.lang.Runnable
+main.GamePanel --> GameState
+main.GamePanel ..> main.Constant : uses
+
+@enduml
